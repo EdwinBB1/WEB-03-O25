@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 90%;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .image-container {
+            flex: 1;
+            background: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 65%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #38bdf8, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .phrase {
+            font-size: 1.8rem;
+            margin: 30px 0;
+            text-align: center;
+            font-weight: 300;
+            line-height: 1.4;
+            color: #e2e8f0;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .phrase::before, .phrase::after {
+            content: '"';
+            font-size: 3rem;
+            color: #38bdf8;
+            position: absolute;
+            opacity: 0.7;
+        }
+
+        .phrase::before {
+            top: -15px;
+            left: 0;
+        }
+
+        .phrase::after {
+            bottom: -30px;
+            right: 0;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .video-btn {
+            background: linear-gradient(90deg, #38bdf8, #2563eb);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .video-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .video-btn:active {
+            transform: translateY(1px);
+        }
+
+        .video-btn i {
+            font-size: 1.5rem;
+        }
+
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        .video-content {
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .video-content video {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                width: 95%;
+            }
+            
+            .image-container {
+                min-height: 300px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .phrase {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .phrase {
+                font-size: 1.2rem;
+            }
+            
+            .video-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>¡Feliz Cumpleaños Omar!🎉</h1>
+            <p class="phrase">Que este nuevo año de vida te traiga alegrías infinitas, éxitos sin límites y momentos inolvidables junto a quienes más te quieren. Sigue adelante bro, no te dejes vencer🫂</p>
+            <div class="btn-container">
+                <button class="video-btn" id="playVideo">
+                    <i>▶</i> Toca Aquí
+                </button>
+            </div>
+        </div>
+        <div class="image-container">
+            <!-- Reemplaza la URL con la imagen de tu amigo -->
+            <img src="https://i.pinimg.com/736x/6a/91/f2/6a91f24a7d98467c846c6a8d1914910c.jpg" alt="Imagen de cumpleaños">
+        </div>
+    </div>
+
+    <div class="video-modal" id="videoModal">
+        <div class="video-content">
+            <button class="close-btn" id="closeVideo">×</button>
+            <!-- Reemplaza la URL con tu video -->
+            <video controls id="birthdayVideo">
+                <source src="video.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Animación de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'opacity 1s ease, transform 1s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 300);
+            
+            // Iniciar confeti después de un breve retraso
+            setTimeout(initConfetti, 1000);
+        });
+
+        // Control del video
+        const playButton = document.getElementById('playVideo');
+        const videoModal = document.getElementById('videoModal');
+        const closeButton = document.getElementById('closeVideo');
+        const video = document.getElementById('birthdayVideo');
+
+        playButton.addEventListener('click', function() {
+            videoModal.classList.add('active');
+            video.play();
+        });
+
+        closeButton.addEventListener('click', function() {
+            videoModal.classList.remove('active');
+            video.pause();
+            video.currentTime = 0;
+        });
+
+        // Cerrar modal al hacer clic fuera del video
+        videoModal.addEventListener('click', function(e) {
+            if (e.target === videoModal) {
+                videoModal.classList.remove('active');
+                video.pause();
+                video.currentTime = 0;
+            }
+        });
+
+        // Confeti azul
+        function initConfetti() {
+            const confettiCount = 150;
+            const confettiColors = ['#38bdf8', '#0ea5e9', '#0284c7', '#0369a1', '#075985', '#0c4a6e'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                createConfetti();
+            }
+            
+            function createConfetti() {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-20px';
+                confetti.style.opacity = Math.random() * 0.5 + 0.5;
+                confetti.style.zIndex = '9999';
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.1, 0.2, 0.8, 0.9)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                    // Crear nuevo confeti para mantener la cantidad
+                    setTimeout(createConfetti, Math.random() * 500);
+                };
+            }
+        }
+    </script>
+</body>
+</html>
